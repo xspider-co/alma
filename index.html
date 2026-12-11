@@ -1,191 +1,51 @@
-<!doctype html>
-<html lang="es" dir="ltr">
+<!DOCTYPE html>
+<html lang="es">
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Gracias — Cuba Content Awards</title>
-    <meta name="description" content="Gracias por ser parte de la primera gala de Cuba Content Awards. Mírala completa en YouTube.">
-
-    <link href="/assets/images/favicon.png" rel="icon">
-    <link rel="apple-touch-icon" href="/assets/images/apple-touch.png">
-
-    <meta property="og:type" content="website">
-    <meta property="og:title" content="Gracias — Cuba Content Awards">
-    <meta property="og:description" content="Gracias por ser parte de la primera gala de Cuba Content Awards. Mírala completa en YouTube.">
-    <meta property="og:image" content="/assets/images/hero-principal.png">
-    <meta property="og:url" content="https://ccawards.vercel.app/">
-    <meta name="twitter:card" content="summary_large_image">
-
-    <style>
-    @font-face {
-        font-family: "Cal Sans";
-        src: url("https://framerusercontent.com/assets/P2duH7wVRqqnKRek7vOcXAA9g.woff2");
-        font-display: swap; font-style: normal; font-weight: 600;
-    }
-    @font-face {
-        font-family: "Cal Sans";
-        src: url("https://fonts.gstatic.com/s/calsans/v2/fdN99sWUv3gWqXxqqSBevloE4LZx.woff2");
-        font-display: swap; font-style: normal; font-weight: 400;
-    }
-    @font-face {
-        font-family: "Inter";
-        src: url("https://framerusercontent.com/assets/GrgcKwrN6d3Uz8EwcLHZxwEfC4.woff2");
-        font-display: swap; font-style: normal; font-weight: 400;
-    }
-    @font-face {
-        font-family: "Inter";
-        src: url("https://framerusercontent.com/assets/UjlFhCnUjxhNfep4oYBPqnEssyo.woff2");
-        font-display: swap; font-style: normal; font-weight: 500;
-    }
-
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-    :root {
-        --navy: #0E2478;
-        --navy-deep: #0A1B5C;
-        --bg: #FAFAF7;
-        --ink: #14161F;
-        --ink-soft: #5B5E6B;
-        --line: rgba(14,36,120,0.12);
-    }
-
-    html, body { height: 100%; }
-    body {
-        display: flex;
-        flex-direction: column;
-        background: var(--bg);
-        color: var(--ink);
-        font-family: "Inter", system-ui, sans-serif;
-        -webkit-font-smoothing: antialiased;
-    }
-
-    /* NAV */
-    .nav {
-        padding: 22px 40px;
-        border-bottom: 1px solid var(--line);
-    }
-    .nav-logo {
-        display: inline-flex;
-        align-items: center;
-        gap: 9px;
-        font-family: "Cal Sans", system-ui, sans-serif;
-        font-size: 17px;
-        font-weight: 600;
-        color: var(--navy);
-        text-decoration: none;
-        letter-spacing: -0.01em;
-    }
-    .nav-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--navy); }
-
-    /* HERO */
-    .hero {
-        flex: 1;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        text-align: center;
-        padding: 64px 24px;
-    }
-    .hero-title {
-        font-family: "Cal Sans", system-ui, sans-serif;
-        font-weight: 600;
-        font-size: clamp(76px, 20vw, 232px);
-        line-height: 0.95;
-        letter-spacing: -0.045em;
-        color: var(--navy);
-        animation: entrada 0.9s cubic-bezier(.2,.7,.2,1) both;
-    }
-    .hero-lead {
-        font-family: "Cal Sans", system-ui, sans-serif;
-        font-size: clamp(21px, 3.4vw, 30px);
-        font-weight: 600;
-        line-height: 1.25;
-        letter-spacing: -0.02em;
-        color: var(--ink);
-        max-width: 640px;
-        margin-top: 36px;
-    }
-    .hero-text {
-        font-size: 17px;
-        line-height: 1.65;
-        color: var(--ink-soft);
-        max-width: 540px;
-        margin-top: 16px;
-    }
-
-    .btn-yt {
-        display: inline-flex;
-        align-items: center;
-        gap: 12px;
-        margin-top: 40px;
-        padding: 17px 32px 17px 26px;
-        background: var(--navy);
-        color: #fff;
-        border-radius: 100px;
-        text-decoration: none;
-        font-family: "Cal Sans", system-ui, sans-serif;
-        font-size: 17px;
-        transition: background 0.2s, transform 0.2s;
-    }
-    .btn-yt:hover { background: var(--navy-deep); transform: translateY(-2px); }
-    .btn-yt:focus-visible { outline: 3px solid var(--navy); outline-offset: 3px; }
-    .btn-yt svg { width: 22px; height: 22px; flex-shrink: 0; }
-
-    /* FOOTER */
-    .footer {
-        background: var(--navy);
-        padding: 28px 40px;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        flex-wrap: wrap;
-        gap: 12px;
-        font-size: 13.5px;
-        color: rgba(255,255,255,0.6);
-    }
-    .footer a { color: rgba(255,255,255,0.85); text-decoration: none; }
-    .footer a:hover { color: #fff; }
-
-    @keyframes entrada {
-        from { opacity: 0; transform: translateY(24px); }
-        to   { opacity: 1; transform: translateY(0); }
-    }
-    @media (prefers-reduced-motion: reduce) {
-        .hero-title { animation: none; }
-        .btn-yt { transition: none; }
-    }
-
-    @media (max-width: 600px) {
-        .nav { padding: 18px 20px; }
-        .hero { padding: 48px 20px; }
-        .hero-text { font-size: 16px; }
-        .btn-yt { width: 100%; max-width: 360px; justify-content: center; }
-        .footer { padding: 24px 20px; flex-direction: column; align-items: flex-start; }
-    }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1a0306">
+<title>Gracias — Cuba Content Awards</title>
+<meta name="description" content="Hicimos historia, y la hicimos juntos. Mira la primera gala de Cuba Content Awards en YouTube.">
+<link rel="stylesheet" href="styles.css">
+<style>
+  /* Único ajuste de esta página: el texto de agradecimiento es más largo que una intro normal */
+  .hero .intro{max-width:40ch;margin:0 auto}
+</style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<g id="b"><path d="M10 100C10 82 26 74 42 72h16c16 2 32 10 32 28z"/><rect x="45" y="62" width="10" height="13"/><ellipse cx="50" cy="52" rx="10.5" ry="12.5"/></g>
+<symbol id="s1" viewBox="0 0 100 100"><use href="#b"/><path d="M72 86L86 56" fill="none" stroke-width="7"/><rect x="82" y="36" width="12" height="19" rx="2.5"/></symbol>
+<symbol id="s2" viewBox="0 0 100 100"><use href="#b"/><path d="M28 88L33 66L45 60" fill="none" stroke-width="7"/><rect x="43" y="52" width="6" height="11" rx="3" transform="rotate(-22 46 58)"/></symbol>
+<symbol id="s3" viewBox="0 0 100 100"><use href="#b"/><rect x="40" y="30" width="20" height="14" rx="3"/><ellipse cx="50" cy="29" rx="13" ry="8"/><path d="M72 86L81 64" fill="none" stroke-width="7"/><path d="M81 62L84 44" fill="none" stroke-width="2.5"/><ellipse cx="84.5" cy="50" rx="3.5" ry="7" fill="none" stroke-width="1.8"/></symbol>
+<symbol id="s4" viewBox="0 0 100 100"><use href="#b"/><rect x="34" y="48" width="32" height="16" rx="3"/><rect x="43" y="43" width="12" height="6" rx="1"/><path d="M24 88L34 66M76 88L66 66" fill="none" stroke-width="7"/></symbol>
+<symbol id="s5" viewBox="0 0 100 100"><use href="#b"/><ellipse cx="36" cy="88" rx="17" ry="12" transform="rotate(-28 36 88)"/><path d="M44 82L84 46" fill="none" stroke-width="4"/><rect x="82" y="38" width="6" height="12" rx="1.5" transform="rotate(42 85 44)"/></symbol>
+<symbol id="s6" viewBox="0 0 100 100"><use href="#b"/><path d="M28 84L20 38M72 84L80 38" fill="none" stroke-width="7"/><path d="M12 34H88" fill="none" stroke-width="3"/><rect x="7" y="23" width="7" height="22" rx="2"/><rect x="86" y="23" width="7" height="22" rx="2"/></symbol>
+</defs></svg>
 
-<nav class="nav">
-    <a href="/" class="nav-logo"><span class="nav-dot"></span>Cuba Content Awards</a>
-</nav>
+<section class="hero">
+  <div class="moons" aria-hidden="true">
+    <div class="moon" style="--i:0"><svg viewBox="0 0 100 100"><use href="#s1" width="100" height="100"/></svg></div>
+    <div class="moon" style="--i:1"><svg viewBox="0 0 100 100"><use href="#s2" width="100" height="100"/></svg></div>
+    <div class="moon" style="--i:2"><svg viewBox="0 0 100 100"><use href="#s3" width="100" height="100"/></svg></div>
+    <div class="moon" style="--i:3"><svg viewBox="0 0 100 100"><use href="#s4" width="100" height="100"/></svg></div>
+    <div class="moon" style="--i:4"><svg viewBox="0 0 100 100"><use href="#s5" width="100" height="100"/></svg></div>
+    <div class="moon" style="--i:5"><svg viewBox="0 0 100 100"><use href="#s6" width="100" height="100"/></svg></div>
+  </div>
 
-<main class="hero">
-    <h1 class="hero-title">Gracias</h1>
-    <p class="hero-lead">Hicimos historia, y la hicimos juntos.</p>
-    <p class="hero-text">La primera gala de Cuba Content Awards existió porque creadores, patrocinadores, equipo y público se la creyeron. Gracias por creerla con nosotros. Si no la viste en vivo, aquí te espera completa.</p>
+  <div>
+    <h1>Gracias</h1>
+    <p class="frase">Hicimos historia, y la hicimos juntos.</p>
+  </div>
 
-    <!-- ⚠️ REEMPLAZA este enlace por el de tu video o canal de YouTube -->
-    <a class="btn-yt" href="https://www.youtube.com/" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/></svg>
-        Ver la gala en YouTube
-    </a>
-</main>
+  <p class="intro">La primera gala de Cuba Content Awards existió porque creadores, patrocinadores, equipo y público se la creyeron. Gracias por creerla con nosotros. Si no la viste en vivo, aquí te espera completa.</p>
 
-<footer class="footer">
-    <span>© 2026 Cuba Content Awards</span>
-    <a href="mailto:cubacontentawards@gmail.com">cubacontentawards@gmail.com</a>
+  <a class="btn-votar" href="https://youtube.com/@cubacontentawards?si=SNjKdpGXWGqx22vW" target="_blank" rel="noopener noreferrer">Ver la gala en YouTube</a>
+</section>
+
+<footer>
+  <a href="https://www.instagram.com/cca.cuba/" target="_blank" rel="noopener noreferrer">@cca.cuba</a>
+  <a href="https://www.instagram.com/explore/tags/ccawards/" target="_blank" rel="noopener noreferrer">#ccawards</a>
 </footer>
 
 </body>
